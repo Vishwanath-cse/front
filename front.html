@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Verification</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0077b6, #00b4d8);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .card {
+        background: #ffffff;
+        padding: 25px 30px;
+        width: 340px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        text-align: center;
+        color: #0077b6;
+        margin-bottom: 15px;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        margin-bottom: 15px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        width: 100%;
+        background: #0077b6;
+        color: #fff;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        font-size: 17px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #0096c7;
+    }
+
+    .screen { display: none; }
+    .active { display: block; }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- SCREEN 1: MOBILE NUMBER -->
+    <div id="screen1" class="screen active">
+        <h2>Verify Mobile</h2>
+        <input type="tel" id="mobile" placeholder="Enter mobile number" maxlength="10">
+        <button onclick="sendOTP()">Send OTP</button>
+        <p id="msg1"></p>
+    </div>
+
+    <!-- SCREEN 2: OTP -->
+    <div id="screen2" class="screen">
+        <h2>Enter OTP</h2>
+        <input type="tel" id="otp" placeholder="Enter 6-digit OTP" maxlength="6">
+        <button onclick="verifyOTP()">Verify OTP</button>
+        <p id="msg2"></p>
+    </div>
+
+    <!-- SCREEN 3: SET PASSWORD -->
+    <div id="screen3" class="screen">
+        <h2>Set Password</h2>
+        <input type="password" id="pass1" placeholder="Enter password" minlength="6">
+        <input type="password" id="pass2" placeholder="Confirm password">
+        <button onclick="setPassword()">Save Password</button>
+        <p id="msg3"></p>
+    </div>
+
+</div>
+
+<script>
+function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+// STEP 1 — send OTP (mock)
+function sendOTP() {
+    const mobile = document.getElementById("mobile").value.trim();
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        document.getElementById("msg1").textContent = "Enter valid 10-digit number.";
+        return;
+    }
+
+    document.getElementById("msg1").textContent = "OTP sent to " + mobile;
+    showScreen("screen2");
+}
+
+// STEP 2 — verify OTP (mock)
+function verifyOTP() {
+    const otp = document.getElementById("otp").value;
+    if (otp !== "123456") {  // test OTP
+        document.getElementById("msg2").textContent = "Incorrect OTP.";
+        return;
+    }
+
+    document.getElementById("msg2").textContent = "";
+    showScreen("screen3");
+}
+
+// STEP 3 — set password
+function setPassword() {
+    const p1 = document.getElementById("pass1").value;
+    const p2 = document.getElementById("pass2").value;
+
+    if (p1.length < 6) {
+        document.getElementById("msg3").textContent = "Password must be at least 6 characters.";
+        return;
+    }
+    if (p1 !== p2) {
+        document.getElementById("msg3").textContent = "Passwords do not match.";
+        return;
+    }
+
+    document.getElementById("msg3").textContent = "Password set successfully!";
+}
+</script>
+
+</body>
+</html>
